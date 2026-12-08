@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Breach &amp; Strength Auditor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>🔐 Password Breach &amp; Strength Auditor <small>v1</small></h1>
+  <p class="warning"><strong>Defensive use only.</strong> Check passwords <strong>you own</strong>.
+  A password you type is <strong>never stored and never displayed</strong> — it is hashed
+  in memory and discarded. Reuse is detected by comparing hashes only.
+  The HIBP breach check runs only when <code>HIBP_API_KEY</code> is set; otherwise it
+  clearly says "not checked — no API key". No brute forcing, no cracking.</p>
+
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+
+  <form action="{{ url_for('do_check') }}" method="post" class="card">
+    <h2>Check one password</h2>
+    <label>Type a password (hidden, never stored)</label>
+    <input type="password" name="password" style="width:100%;padding:0.6rem;margin:0.5rem 0;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:6px;box-sizing:border-box;" required>
+    <button type="submit">Check strength &amp; reuse</button>
+  </form>
+
+  {% if result %}
+  <div class="card">
+    <h2>Result</h2>
+    <p><strong>Strength:</strong> {{ result.strength.score }}/100 — {{ result.strength.verdict }} ({{ result.strength.verdict_fr }})</p>
+    <p><strong>SHA-256 prefix (first 8 chars only):</strong> {{ result.hash_prefix }}…</p>
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Detail</th></tr>
+      {% for c in result.strength.checks %}
+      <tr><td>{{ c.label }}<br><span class="sub">{{ c.label_fr }}</span></td>
+      <td>{% if c.passed %}<span class="pass">ok</span>{% else %}<span class="fail">fail</span>{% endif %}</td>
+      <td>{{ c.detail }}</td></tr>
+      {% endfor %}
+    </table>
+    <p><strong>HIBP breach check:</strong> {{ result.hibp.status }} — {{ result.hibp.note }}</p>
+    <p><strong>Reuse:</strong>
+      {% if result.reused %}This password is also used by:
+        {% for a in result.reused %}{{ a.username }} ({{ a.service }}){% if not loop.last %}, {% endif %}{% endfor %}
+      {% else %}Not reused in the demo account list.{% endif %}</p>
+    <p class="sub">The password itself is never stored or shown.</p>
+  </div>
+  {% endif %}
+
+  <form action="{{ url_for('do_audit') }}" method="post" class="card">
+    <h2>Audit the demo account list</h2>
+    <p>8 fake accounts (usernames + password <strong>hashes</strong> only, no real
+    passwords). The report counts accounts at risk — weak, common, reused or
+    in the demo breach set — without showing any password.</p>
+    <button type="submit">Run demo audit</button>
+    <a class="btn" href="{{ url_for('report_audit') }}">Download Markdown report</a>
+  </form>
+
+  {% if summary %}
+  <div class="card">
+    <h2>Audit result — {{ summary.at_risk }} of {{ summary.total }} accounts at risk</h2>
+    <table>
+      <tr><th>Category</th><th>Count</th><th>Accounts</th></tr>
+      <tr><td>Weak password (strength &lt; 60)</td><td>{{ summary.weak }}</td><td>{{ summary.weak_users | join(', ') or '—' }}</td></tr>
+      <tr><td>Common password</td><td>{{ summary.common }}</td><td>{{ summary.common_users | join(', ') or '—' }}</td></tr>
+      <tr><td>Password reused</td><td>{{ summary.reused }}</td><td>{% for g in summary.reused_groups %}{{ g | join(', ') }}{% if not loop.last %}; {% endif %}{% else %}—{% endfor %}</td></tr>
+      <tr><td>In demo breach dataset</td><td>{{ summary.breached_demo }}</td><td>{{ summary.breached_users | join(', ') or '—' }}</td></tr>
+    </table>
+    <p><strong>What to do:</strong> force a password change for every account at risk,
+    use a password manager, one password per service, and turn on 2FA everywhere.</p>
+  </div>
+  {% endif %}
+
+  {% if history %}
+  <div class="card">
+    <h2>History (counts and scores only — never passwords)</h2>
+    <table>
+      <tr><th>#</th><th>Type</th><th>Date</th><th>Summary</th></tr>
+      {% for h in history %}
+      <tr><td>{{ h.id }}</td><td>{{ h.kind }}</td><td>{{ h.created_at }}</td>
+      <td>{% if h.kind == 'audit' %}{{ h.summary.at_risk }}/{{ h.summary.total }} accounts at risk{% else %}strength {{ h.summary.strength_score }}/100, HIBP {{ h.summary.hibp_status }}, reused by {{ h.summary.reused_count }}{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+
+  <footer class="signature"><img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed"><p>BY: KADIM Mohamed</p></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "username": "sara.demo",
+    "service": "Gmail",
+    "password_hash": "008c70392e3abfbd0fa47bbc2ed96aa99bd49e159727fcba0f2e6abeb3a9d601",
+    "strength_score": 45,
+    "is_common": true,
+    "breached_in_demo_dataset": true
+  },
+  {
+    "username": "youssef.demo",
+    "service": "Facebook",
+    "password_hash": "eacac6dcc4214fe26065da98966d48122f00abf89c00648ac6051d999cfe7ffa",
+    "strength_score": 45,
+    "is_common": false,
+    "breached_in_demo_dataset": true
+  },
+  {
+    "username": "omar.demo",
+    "service": "Instagram",
+    "password_hash": "48486e1514e842346ff405b1e45f44059ae82619f2306f99d0940dcb386e91f7",
+    "strength_score": 80,
+    "is_common": false,
+    "breached_in_demo_dataset": false
+  },
+  {
+    "username": "salma.demo",
+    "service": "LinkedIn",
+    "password_hash": "48486e1514e842346ff405b1e45f44059ae82619f2306f99d0940dcb386e91f7",
+    "strength_score": 80,
+    "is_common": false,
+    "breached_in_demo_dataset": false
+  },
+  {
+    "username": "adam.demo",
+    "service": "Outlook",
+    "password_hash": "17b470e5a39b3f90ce9bdb7f1e567dbf26f0b8caa2b140604f3f405031aa31b6",
+    "strength_score": 100,
+    "is_common": false,
+    "breached_in_demo_dataset": false
+  },
+  {
+    "username": "lina.demo",
+    "service": "Netflix",
+    "password_hash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "strength_score": 10,
+    "is_common": true,
+    "breached_in_demo_dataset": true
+  },
+  {
+    "username": "mehdi.demo",
+    "service": "PayPal",
+    "password_hash": "f3029a66c61b61b41b428963a2fc134154a5383096c776f3b4064733c5463d90",
+    "strength_score": 35,
+    "is_common": false,
+    "breached_in_demo_dataset": false
+  },
+  {
+    "username": "nour.demo",
+    "service": "WhatsApp",
+    "password_hash": "2106855b7d7e1240a1e9d966ae00173549c622d0a001ee0a7461588462678126",
+    "strength_score": 100,
+    "is_common": false,
+    "breached_in_demo_dataset": false
+  }
+]
